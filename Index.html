@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>12 Meses, 12 Razones para Amarte 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:'Quicksand',sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    min-height:100vh;
+    padding:20px;
+    overflow-x:hidden;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    text-align:center;
+}
+
+h1{
+    font-family:'Pacifico',cursive;
+    color:#fff;
+    font-size:2.5rem;
+}
+
+.subtitle{
+    color:#fff;
+    margin:10px 0 30px;
+}
+
+.months{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.95);
+    border-radius:20px;
+    padding:20px;
+    cursor:pointer;
+    transition:.4s;
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.month-title{font-weight:600;font-size:1.3rem}
+.emoji{font-size:2.5rem;margin:10px 0}
+
+.content{display:none;animation:fade .6s}
+.card.open .content{display:block}
+.content img{width:120px;margin-top:10px}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.btn{
+    margin:40px auto;
+    padding:14px 32px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:#fff;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{transform:scale(1.05)}
+
+ /* ===== MODAL ===== */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    z-index:1000;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+
+.modal-box{
+    background:#fff;
+    max-width:900px;
+    width:100%;
+    border-radius:25px;
+    padding:25px;
+    animation:fade .6s;
+}
+
+.modal-content{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.left{
+    flex:1.3;
+    text-align:left;
+}
+
+.left img{
+    width:100%;
+    max-height:320px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.left h2{
+    font-family:'Pacifico',cursive;
+    color:#ff4d6d;
+    margin:15px 0 10px;
+}
+
+.left p{
+    font-size:1.1rem;
+    line-height:1.6;
+}
+
+.right{
+    flex:0.7;
+}
+
+.video{
+    position:relative;
+    padding-bottom:56.25%;
+    height:0;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.video iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+.close{
+    display:block;
+    margin:20px auto 0;
+    padding:10px 30px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:#fff;
+    cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .modal-content{
+        flex-direction:column;
+    }
+}
+
+/* Corazones */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation:float 6s linear infinite;
+    opacity:.7;
+}
+@keyframes float{
+    to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>12 Razones para amarte cada mes del año 💕</h1>
+<p class="subtitle">Un regalo para comenzar juntos el 2026</p>
+
+<div class="months">
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Enero</div>
+    <div class="emoji">😊</div>
+    <div class="content">
+        <p>Tu sonrisa ilumina mi vida desde el primer dia que llegaste a mi vida</p>
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Febrero</div>
+    <div class="emoji">💖</div>
+    <div class="content">
+        <p>Tu forma de amar hace que mi corazón se sienta seguro</p>
+        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+    </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Marzo</div>
+    <div class="emoji">🌷</div>
+    <div class="content">
+        <p>Tu apoyo incondicional me da fuerzas cada día.</p>
+        <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+    </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Abril</div>
+    <div class="emoji">😂</div>
+    <div class="content">
+        <p>Tu risa es mi sonido favorito.</p>
+        <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif">
+    </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Mayo</div>
+    <div class="emoji">🥰</div>
+    <div class="content">
+        <p>Tu ternura hace que todo sea más bonito.</p>
+        <img src="https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif">
+    </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Junio</div>
+    <div class="emoji">💗</div>
+    <div class="content">
+        <p>Tu paciencia me enseña a ser mejor persona.</p>
+        <img src="https://media.giphy.com/media/xUPGcguWZHRC2HyBRS/giphy.gif">
+    </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Julio</div>
+    <div class="emoji">🤗</div>
+    <div class="content">
+        <p>Tus abrazos son mi lugar seguro.</p>
+        <img src="https://media.giphy.com/media/l0MYyda4zTFG9q6ze/giphy.gif">
+    </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Agosto</div>
+    <div class="emoji">👀</div>
+    <div class="content">
+        <p>Tu mirada y tus acciones dice más que mil palabras.</p>
+        <img src="https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif">
+    </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Septiembre</div>
+    <div class="emoji">🎶</div>
+    <div class="content">
+        <p>Tu voz calma mi corazón.</p>
+        <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+    </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Octubre</div>
+    <div class="emoji">🍁</div>
+    <div class="content">
+        <p>La forma en que me cuidas es un regalo diario.</p>
+        <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+    </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Noviembre</div>
+    <div class="emoji">📸</div>
+    <div class="content">
+        <p>Cada recuerdo contigo es un tesoro.</p>
+        <img src="https://media.giphy.com/media/l0MYB8Ory7Hqefo9a/giphy.gif">
+    </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+    <div class="month-title">Diciembre</div>
+    <div class="emoji">🎄❤️</div>
+    <div class="content">
+        <p>Nuestro amor es lo más bonito del año y de la vida.</p>
+        <img src="https://media.giphy.com/media/26tPplGWjN0xLybiU/giphy.gif">
+    </div>
+</div>
+
+</div>
+
+<button class="btn" onclick="openModal()">Mensaje para ti ❤️</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-box">
+
+<div class="modal-content">
+    <div class="left">
+        <img src="https://ascomsa.com/masivos/images-productos/prest-2016/Foto5.jpeg">
+        <h2>Para ti, mi amor 💖</h2>
+        <p>
+            Gracias por ser parte de mi vida.  
+           En el 2026, quiero seguir viviendo cosas hermosas contigo, creciendo juntos y amándonos cada día más.
+            Eres mi mejor elección ❤️
+        </p>
+    </div>
+
+    <div class="right">
+        <div class="video">
+            <iframe id="yt" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+<button class="close" onclick="closeModal()">Cerrar ❤️</button>
+</div>
+</div>
+
+<script>
+function toggleCard(card){
+    document.querySelectorAll(".card").forEach(c=>{
+        if(c!==card) c.classList.remove("open");
+    });
+    card.classList.toggle("open");
+}
+
+function openModal(){
+    document.getElementById("modal").style.display="flex";
+    document.getElementById("yt").src =
+    "https://www.youtube.com/watch?v=6nuj-kTxZwg&list=RD6nuj-kTxZwg&start_radio=1";
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+    document.getElementById("yt").src="";
+}
+
+// Corazones flotantes
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},600);
+</script>
+
+</body>
+</html>
